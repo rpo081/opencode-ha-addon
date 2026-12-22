@@ -1,0 +1,4 @@
+configuration:
+  ca_certificate:
+    name: "Custom CA certificate"
+    description: "Optional path inside /ssl to a PEM CA certificate for a self-signed HTTPS OpenCode server, for example /ssl/opencode-ca.pem."

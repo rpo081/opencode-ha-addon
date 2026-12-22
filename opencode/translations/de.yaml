@@ -1,0 +1,4 @@
+configuration:
+  ca_certificate:
+    name: "Eigenes CA-Zertifikat"
+    description: "Optionaler Pfad innerhalb von /ssl zu einem PEM-CA-Zertifikat für einen selbstsignierten HTTPS-OpenCode-Server, zum Beispiel /ssl/opencode-ca.pem."

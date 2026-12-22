@@ -1,0 +1,8 @@
+# Local build and test artifacts
+node_modules/
+*.log
+.DS_Store
+/tmp/
+/coverage/
+/opencode/opencode-ha
+/opencode/state.json

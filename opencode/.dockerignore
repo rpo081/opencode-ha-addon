@@ -1,0 +1,7 @@
+*.md
+*.png
+translations
+.dockerignore
+Dockerfile
+**/*_test.go
+.git

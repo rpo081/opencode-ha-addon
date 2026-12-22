@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>OpenCode · Home Assistant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M17 22l11 10-11 10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='33' y='38' width='15' height='5' rx='2.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f5f8;
+    --bg-accent: rgba(14, 165, 233, 0.10);
+    --bg-accent-2: rgba(17, 24, 39, 0.05);
+    --card: #ffffff;
+    --card-soft: #f8fafc;
+    --text: #111827;
+    --text-soft: #475467;
+    --muted: #667085;
+    --border: #e1e6ee;
+    --border-strong: #cbd4e1;
+    --focus: #0284c7;
+    --primary: #111827;
+    --primary-hover: #1f2937;
+    --primary-text: #ffffff;
+    --secondary-hover: #f1f5f9;
+    --danger: #b42318;
+    --danger-bg: #fef3f2;
+    --danger-border: #fecdca;
+    --warn: #93370d;
+    --warn-bg: #fffaeb;
+    --warn-border: #fedf89;
+    --success: #067647;
+    --success-bg: #ecfdf3;
+    --success-border: #abefc6;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+    --code-bg: #eef2f7;
+    --shadow: 0 18px 45px -20px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c10;
+      --bg-accent: rgba(56, 189, 248, 0.10);
+      --bg-accent-2: rgba(255, 255, 255, 0.04);
+      --card: #131720;
+      --card-soft: #181d28;
+      --text: #f2f4f7;
+      --text-soft: #c3cad6;
+      --muted: #98a2b3;
+      --border: #262d3a;
+      --border-strong: #364052;
+      --focus: #7dd3fc;
+      --primary: #f8fafc;
+      --primary-hover: #e2e8f0;
+      --primary-text: #0f172a;
+      --secondary-hover: #1f2735;
+      --danger: #fda29b;
+      --danger-bg: #2a1414;
+      --danger-border: #5c2626;
+      --warn: #fec84b;
+      --warn-bg: #261d0b;
+      --warn-border: #574111;
+      --success: #6ce9a6;
+      --success-bg: #0d2418;
+      --success-border: #1c5137;
+      --info-bg: #0c1d2c;
+      --info-border: #164463;
+      --code-bg: #0f141d;
+      --shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: clamp(14px, 3.2vw, 32px) clamp(12px, 3vw, 28px);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 480px at 12% -12%, var(--bg-accent), transparent 62%),
+      radial-gradient(900px 520px at 108% 8%, var(--bg-accent-2), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .page {
+    width: min(760px, 100%);
+    margin: 0 auto;
+    min-height: calc(100vh - 2 * clamp(14px, 3.2vw, 32px));
+    min-height: calc(100dvh - 2 * clamp(14px, 3.2vw, 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 2px 4px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 42px; height: 42px; flex: 0 0 auto;
+    border-radius: 13px;
+    background: #111827;
+    display: grid; place-items: center;
+    box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .brand-mark { background: #f8fafc; }
+    .brand-mark svg path { stroke: #0f172a; }
+    .brand-mark svg rect { fill: #0284c7; }
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .brand-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12.5px; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 11px 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-soft);
+    font-size: 12.5px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .pill[data-state="connected"] { color: var(--success); border-color: var(--success-border); background: var(--success-bg); }
+  .pill[data-state="connected"] .dot { background: currentColor; }
+  .pill[data-state="repair"] { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+  .pill[data-state="repair"] .dot { background: currentColor; }
+  .pill[data-state="unpaired"] .dot { background: var(--muted); }
+  main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(22px, 4.2vw, 38px);
+  }
+  .center-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 46px; padding-bottom: 46px; }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 3.4vw, 29px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 750; }
+  h2 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; letter-spacing: -0.015em; }
+  p { margin: 0; }
+  .lead { color: var(--text-soft); font-size: 15px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.9em;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .hero-icon {
+    width: 58px; height: 58px; border-radius: 18px;
+    display: grid; place-items: center;
+    background: var(--success-bg); color: var(--success);
+    border: 1px solid var(--success-border);
+    margin-bottom: 4px;
+  }
+  .repair-icon { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .spinner {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 3px solid var(--border);
+    border-top-color: var(--focus);
+    animation: spin 0.85s linear infinite;
+  }
+  .btn .spinner { width: 16px; height: 16px; border-width: 2px; border-color: rgba(255, 255, 255, 0.35); border-top-color: var(--primary-text); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner { animation-duration: 1.8s; }
+  }
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; margin: 22px 0 20px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+  }
+  .tab {
+    appearance: none; border: 0; background: transparent; color: var(--text-soft);
+    font: inherit; font-weight: 650; font-size: 14px;
+    padding: 9px 12px; border-radius: 9px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 40px;
+    transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] {
+    background: var(--card); color: var(--text);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 0 0 1px var(--border);
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .field label { font-size: 13.5px; font-weight: 650; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .field label .optional { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  .input {
+    width: 100%; min-height: 46px;
+    padding: 10px 13px;
+    font: inherit; font-size: 15px; color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+  .input::placeholder { color: var(--muted); opacity: 0.78; }
+  .input:hover { border-color: var(--muted); }
+  .input:focus { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 24%, transparent); }
+  .input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+  .hint { font-size: 12.8px; line-height: 1.5; color: var(--muted); }
+  .helper {
+    margin: 4px 0 20px;
+    padding: 14px 16px;
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
+    border-radius: 14px;
+  }
+  .helper-title { display: flex; align-items: center; gap: 7px; font-weight: 650; font-size: 13.5px; margin-bottom: 7px; }
+  .helper ol { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: var(--text-soft); }
+  .helper li::marker { color: var(--muted); font-weight: 600; }
+  .helper code { padding: 1px 5px; margin: 0 1px; }
+  .helper li { overflow-wrap: anywhere; }
+  .panel[hidden] { display: none !important; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+  .actions .spacer { flex: 1 1 auto; }
+  .btn {
+    appearance: none; border: 1px solid transparent;
+    font: inherit; font-weight: 650; font-size: 14.5px;
+    min-height: 46px; padding: 0 20px;
+    border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: background 120ms ease, border-color 120ms ease, transform 80ms ease, opacity 120ms ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, .tab:focus-visible, .link-btn:focus-visible, .input:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 55%, transparent); outline-offset: 2px; }
+  .btn-primary { background: var(--primary); color: var(--primary-text); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: var(--secondary-hover); }
+  .btn-danger { background: var(--card); color: var(--danger); border-color: var(--danger-border); }
+  .btn-danger:hover { background: var(--danger-bg); }
+  .btn-danger-solid { background: #b42318; color: #fff; border-color: #b42318; }
+  .btn-danger-solid:hover { background: #912018; }
+  .btn[disabled] { cursor: not-allowed; opacity: 0.62; transform: none; }
+  .btn-block { width: 100%; }
+  .btn-icon { width: 17px; height: 17px; flex: 0 0 auto; }
+  .link-btn {
+    appearance: none; border: 0; background: none; padding: 4px 2px;
+    font: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-soft);
+    text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px;
+    cursor: pointer; border-radius: 6px;
+  }
+  .link-btn:hover { color: var(--text); text-decoration-color: currentColor; }
+  .link-btn.danger { color: var(--danger); text-decoration-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+  .alert {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; margin-bottom: 18px;
+    border-radius: 12px; border: 1px solid var(--border);
+    font-size: 13.8px; line-height: 1.5;
+    background: var(--card-soft);
+  }
+  .alert svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; }
+  .alert.error { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+  .alert.warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-border); }
+  .alert.info { color: var(--text-soft); background: var(--info-bg); border-color: var(--info-border); }
+  .alert strong { display: block; font-weight: 700; }
+  .alert .detail { display: block; margin-top: 3px; font-size: 12px; opacity: 0.78; word-break: break-word; }
+  .secure-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+  .secure-note svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 2px; }
+  .connected-head { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 22px; }
+  .connected-head .hero-icon { flex: 0 0 auto; margin: 0; width: 52px; height: 52px; border-radius: 16px; }
+  .connected-head h1 { font-size: clamp(21px, 3vw, 26px); margin-bottom: 3px; }
+  .details {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .detail { background: var(--card-soft); padding: 13px 15px; min-width: 0; }
+  .detail.wide { grid-column: 1 / -1; }
+  .detail dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .detail dd { margin: 0; font-size: 14px; font-weight: 550; overflow-wrap: anywhere; }
+  .version-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--code-bg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; }
+  .connected-actions { display: flex; flex-direction: column; gap: 12px; }
+  .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .row-actions .grow { flex: 1 1 auto; }
+  footer { flex: 0 0 auto; text-align: center; color: var(--muted); font-size: 12px; padding: 2px 0 4px; }
+  footer .sep { opacity: 0.5; padding: 0 5px; }
+  dialog {
+    width: min(440px, calc(100vw - 28px));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card); color: var(--text);
+    padding: 24px;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55);
+  }
+  dialog::backdrop { background: rgba(8, 12, 20, 0.55); backdrop-filter: blur(2px); }
+  dialog h2 { font-size: 18px; margin-bottom: 8px; }
+  dialog p { color: var(--text-soft); font-size: 14px; margin-bottom: 20px; }
+  .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; }
+  .dialog-actions .btn { min-height: 42px; padding: 0 16px; }
+  @media (max-width: 560px) {
+    .details { grid-template-columns: 1fr; }
+    .card { border-radius: 17px; padding: 20px 17px; }
+    .topbar { padding: 0 2px; }
+    .actions .btn-primary { width: 100%; }
+    .actions .spacer { display: none; }
+    .actions .btn-secondary { flex: 1 1 auto; }
+    .connected-head { gap: 12px; }
+    .connected-head .hero-icon { width: 46px; height: 46px; border-radius: 14px; }
+  }
+</style>
+</head>
+<body data-addon-base="__ADDON_BASE__" data-app-base="__APP_BASE__">
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 6.5L10 12L5 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="14.75" width="6.5" height="2.5" rx="1.25" fill="#38bdf8"/></svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-name">OpenCode</span>
+        <span class="brand-sub" data-i18n="tagline">Home Assistant Add-on</span>
+      </div>
+    </div>
+    <span class="pill" id="connection-pill" data-state="checking" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span><span id="pill-label" data-i18n="pillChecking">Status wird geprüft…</span>
+    </span>
+  </header>
+
+  <main>
+    <section class="card center-card" id="view-loading" aria-busy="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="lead" data-i18n="loading">Verbindungsstatus wird geladen…</p>
+    </section>
+
+    <section class="card center-card" id="view-load-error" hidden>
+      <div class="hero-icon repair-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 004.1 20.5h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      </div>
+      <h1 data-i18n="loadErrorTitle">Status konnte nicht geladen werden</h1>
+      <p class="lead" data-i18n="loadErrorText">Die Add-on-Oberfläche ist erreichbar, aber der eigene Status-Endpunkt antwortet nicht.</p>
+      <div class="actions" style="justify-content:center;margin-top:10px">
+        <button class="btn btn-primary" id="btn-retry-load" type="button" data-i18n="retry">Erneut versuchen</button>
+      </div>
+    </section>
+
+    <section class="card" id="view-connect" hidden>
+      <div id="repair-banner" class="alert warn" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 004.1 20.5h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        <div>
+          <strong data-i18n="repairTitle">Der Server hat die Kopplung abgelehnt</strong>
+          <span data-i18n="repairText">Vermutlich wurde das Server-Passwort geändert. Erzeuge auf dem Server einen neuen Pairing-Link und kopple ihn hier ein.</span>
+        </div>
+      </div>
+
+      <h1 id="connect-title" data-i18n="connectTitle">OpenCode-Server koppeln</h1>
+      <p class="lead" data-i18n="connectSubtitle">Verbinde dieses Add-on mit einem erreichbaren OpenCode-V2-Server. Die offizielle Weboberfläche des Servers erscheint danach direkt in Home Assistant.</p>
+
+      <div class="tabs" role="tablist" aria-label="Verbindungsart">
+        <button class="tab" id="tab-pair" type="button" role="tab" aria-selected="true" aria-controls="panel-pair" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1.2-1.2"/></svg>
+          <span data-i18n="pairTab">Pairing-Link</span>
+        </button>
+        <button class="tab" id="tab-password" type="button" role="tab" aria-selected="false" aria-controls="panel-password" tabindex="-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          <span data-i18n="passwordTab">Passwort</span>
+        </button>
+      </div>
+
+      <div id="reconnect-note" class="alert info" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span data-i18n="reconnectNote">Eine erfolgreiche neue Kopplung ersetzt die bisherige Serververbindung.</span>
+      </div>
+
+      <div id="connect-error" class="alert error" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <div><strong id="connect-error-title"></strong><span id="connect-error-detail" class="detail" hidden></span></div>
+      </div>
+
+      <form id="connect-form" novalidate autocomplete="off">
+        <div class="panel" id="panel-pair" role="tabpanel" aria-labelledby="tab-pair">
+          <div class="helper">
+            <div class="helper-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
+              <span data-i18n="helperTitle">So erzeugst du einen Pairing-Link</span>
+            </div>
+            <ol>
+              <li data-i18n-html="helperStep1">Auf dem OpenCode-Server <code>opencode pair</code> ausführen – für Zugriff von außerhalb <code>opencode pair --remote</code>.</li>
+              <li data-i18n-html="helperStep2">Den angezeigten Link hier einfügen. Er ist einmalig gültig und läuft nach 5 Minuten ab.</li>
+              <li data-i18n-html="helperStep3">Zeigt der Link auf <code>127.0.0.1</code>, trage unten die Server-URL ein, unter der das Add-on den Server erreicht.</li>
+            </ol>
+          </div>
+          <div class="field">
+            <label for="pairing-input"><span data-i18n="pairingLabel">Pairing-Link oder Code</span></label>
+            <input class="input mono" id="pairing-input" name="pairing" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.20:4096/auth/connect/…" aria-describedby="pairing-help">
+            <span class="hint" id="pairing-help" data-i18n="pairingHelp">Kompletter Link aus der Server-Ausgabe oder nur der Code. Ein reiner Code benötigt zusätzlich die Server-URL.</span>
+          </div>
+          <div class="field">
+            <label for="pair-server-url"><span data-i18n="serverUrlLabel">Server-URL</span><span class="optional" data-i18n="optional">optional</span></label>
+            <input class="input mono" id="pair-server-url" name="pair_server_url" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.20:4096" aria-describedby="pair-url-help">
+            <span class="hint" id="pair-url-help" data-i18n="pairUrlHelp">Nur nötig, wenn du einen reinen Code einfügst oder der Host im Link vom Add-on aus nicht erreichbar ist. Eine Angabe hier überschreibt den Host aus dem Link.</span>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password" hidden>
+          <div class="helper">
+            <div class="helper-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+              <span data-i18n="passwordHelperTitle">Für Server ohne nutzbaren Pairing-Link</span>
+            </div>
+            <p class="hint" data-i18n-html="passwordHelperText">Nutze das Server-Passwort, zum Beispiel <code>OPENCODE_PASSWORD</code> bei <code>opencode serve</code>. Eine Passwort-Anmeldung bleibt gültig, bis du sie hier trennst oder das Server-Passwort änderst.</p>
+          </div>
+          <div class="field">
+            <label for="pw-server-url"><span data-i18n="serverUrlRequiredLabel">Server-URL</span></label>
+            <input class="input mono" id="pw-server-url" name="pw_server_url" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.20:4096" aria-describedby="pw-url-help">
+            <span class="hint" id="pw-url-help" data-i18n="serverUrlHelp">Zum Beispiel <code>http://192.168.1.20:4096</code> oder <code>https://opencode.example.com</code>.</span>
+          </div>
+          <div class="field">
+            <label for="password-input"><span data-i18n="passwordLabel">Server-Passwort</span></label>
+            <input class="input" id="password-input" name="password" type="password" autocomplete="off" placeholder="••••••••••••" aria-describedby="password-help">
+            <span class="hint" id="password-help" data-i18n="passwordHelp">Das Passwort wird nur im Add-on gespeichert und nie an den Browser zurückgegeben.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-connect" type="submit">
+            <span class="spinner" id="connect-spinner" aria-hidden="true" hidden></span>
+            <span id="btn-connect-label" data-i18n="connectBtn">Koppeln</span>
+          </button>
+          <button class="btn btn-secondary" id="btn-cancel-reconnect" type="button" hidden data-i18n="cancel">Abbrechen</button>
+          <span class="spacer"></span>
+          <button class="link-btn danger" id="btn-disconnect-repair" type="button" hidden data-i18n="disconnect">Verbindung trennen</button>
+        </div>
+      </form>
+
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+        <span data-i18n="secureNote">Die Zugangsdaten bleiben im Add-on-Speicher unter Home Assistant. Der Browser erhält nur die durchgereichte OpenCode-Oberfläche.</span>
+      </div>
+    </section>
+
+    <section class="card" id="view-connected" hidden>
+      <div class="connected-head">
+        <div class="hero-icon" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <h1 data-i18n="connectedTitle">Mit OpenCode verbunden</h1>
+          <p class="lead" data-i18n="connectedSubtitle">Das Add-on ist als gepaartes Gerät angemeldet. Die Oberfläche kommt direkt vom Server.</p>
+        </div>
+      </div>
+      <dl class="details">
+        <div class="detail wide"><dt data-i18n="detailServer">Server</dt><dd id="detail-url" class="mono"></dd></div>
+        <div class="detail"><dt data-i18n="detailVersion">OpenCode-Version</dt><dd><span class="version-chip" id="detail-version"></span></dd></div>
+        <div class="detail"><dt data-i18n="detailAuth">Anmeldung</dt><dd id="detail-auth"></dd></div>
+        <div class="detail wide"><dt data-i18n="detailPairedAt">Verbunden seit</dt><dd id="detail-paired-at"></dd></div>
+      </dl>
+      <div class="connected-actions">
+        <a class="btn btn-primary btn-block" id="open-app" href="__APP_BASE__">
+          <span data-i18n="openApp">OpenCode öffnen</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="row-actions">
+          <button class="link-btn" id="btn-reconnect" type="button" data-i18n="rePair">Neu koppeln</button>
+          <span class="grow"></span>
+          <button class="link-btn danger" id="btn-disconnect" type="button" data-i18n="disconnect">Verbindung trennen</button>
+        </div>
+      </div>
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span data-i18n="connectedNote">Beim Trennen wird nur die lokale Verbindung vergessen. Auf dem Server bleibt die Sitzung gültig, bis du dort das Passwort änderst.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footerLeft">OpenCode Add-on für Home Assistant</span><span class="sep">·</span><span id="footer-version">v1.0.0</span>
+  </footer>
+</div>
+
+<dialog id="disconnect-dialog" aria-labelledby="disconnect-dialog-title" aria-describedby="disconnect-dialog-text">
+  <h2 id="disconnect-dialog-title" data-i18n="disconnectTitle">Verbindung trennen?</h2>
+  <p id="disconnect-dialog-text" data-i18n="disconnectText">Das Add-on vergisst die gespeicherte Server-URL und die Zugangsdaten. Die Sitzung auf dem Server bleibt bestehen, bis du dort das Passwort änderst. Zum Weiternutzen musst du neu koppeln.</p>
+  <div class="dialog-actions">
+    <button class="btn btn-secondary" id="dialog-cancel" type="button" data-i18n="cancel">Abbrechen</button>
+    <button class="btn btn-danger-solid" id="dialog-confirm" type="button">
+      <span class="spinner" id="disconnect-spinner" aria-hidden="true" hidden></span>
+      <span id="dialog-confirm-label" data-i18n="disconnectConfirmBtn">Verbindung trennen</span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var STRINGS = {
+    de: {
+      tagline: 'Home Assistant Add-on',
+      pillChecking: 'Status wird geprüft…',
+      pillUnpaired: 'Nicht gekoppelt',
+      pillConnected: 'Verbunden',
+      pillRepair: 'Neu koppeln nötig',
+      loading: 'Verbindungsstatus wird geladen…',
+      loadErrorTitle: 'Status konnte nicht geladen werden',
+      loadErrorText: 'Die Add-on-Oberfläche ist erreichbar, aber der eigene Status-Endpunkt antwortet nicht.',
+      retry: 'Erneut versuchen',
+      connectTitle: 'OpenCode-Server koppeln',
+      connectSubtitle: 'Verbinde dieses Add-on mit einem erreichbaren OpenCode-V2-Server. Die offizielle Weboberfläche des Servers erscheint danach direkt in Home Assistant.',
+      pairTab: 'Pairing-Link',
+      passwordTab: 'Passwort',
+      helperTitle: 'So erzeugst du einen Pairing-Link',
+      helperStep1: 'Auf dem OpenCode-Server <code>opencode pair</code> ausführen – für Zugriff von außerhalb <code>opencode pair --remote</code>.',
+      helperStep2: 'Den angezeigten Link hier einfügen. Er ist einmalig gültig und läuft nach 5 Minuten ab.',
+      helperStep3: 'Zeigt der Link auf <code>127.0.0.1</code>, trage unten die Server-URL ein, unter der das Add-on den Server erreicht.',
+      pairingLabel: 'Pairing-Link oder Code',
+      pairingHelp: 'Kompletter Link aus der Server-Ausgabe oder nur der Code. Ein reiner Code benötigt zusätzlich die Server-URL.',
+      serverUrlLabel: 'Server-URL',
+      optional: 'optional',
+      pairUrlHelp: 'Nur nötig, wenn du einen reinen Code einfügst oder der Host im Link vom Add-on aus nicht erreichbar ist. Eine Angabe hier überschreibt den Host aus dem Link.',
+      passwordHelperTitle: 'Für Server ohne nutzbaren Pairing-Link',
+      passwordHelperText: 'Nutze das Server-Passwort, zum Beispiel <code>OPENCODE_PASSWORD</code> bei <code>opencode serve</code>. Eine Passwort-Anmeldung bleibt gültig, bis du sie hier trennst oder das Server-Passwort änderst.',
+      serverUrlRequiredLabel: 'Server-URL',
+      serverUrlHelp: 'Zum Beispiel <code>http://192.168.1.20:4096</code> oder <code>https://opencode.example.com</code>.',
+      passwordLabel: 'Server-Passwort',
+      passwordHelp: 'Das Passwort wird nur im Add-on gespeichert und nie an den Browser zurückgegeben.',
+      connectBtn: 'Koppeln',
+      connectBtnPassword: 'Verbinden',
+      connecting: 'Verbinde…',
+      cancel: 'Abbrechen',
+      disconnect: 'Verbindung trennen',
+      repairTitle: 'Der Server hat die Kopplung abgelehnt',
+      repairText: 'Vermutlich wurde das Server-Passwort geändert. Erzeuge auf dem Server einen neuen Pairing-Link und kopple ihn hier ein.',
+      reconnectNote: 'Eine erfolgreiche neue Kopplung ersetzt die bisherige Serververbindung.',
+      secureNote: 'Die Zugangsdaten bleiben im Add-on-Speicher unter Home Assistant. Der Browser erhält nur die durchgereichte OpenCode-Oberfläche.',
+      connectedTitle: 'Mit OpenCode verbunden',
+      connectedSubtitle: 'Das Add-on ist als gepaartes Gerät angemeldet. Die Oberfläche kommt direkt vom Server.',
+      detailServer: 'Server',
+      detailVersion: 'OpenCode-Version',
+      detailAuth: 'Anmeldung',
+      detailPairedAt: 'Verbunden seit',
+      authPair: 'Pairing-Sitzung',
+      authPassword: 'Server-Passwort',
+      openApp: 'OpenCode öffnen',
+      rePair: 'Neu koppeln',
+      connectedNote: 'Beim Trennen wird nur die lokale Verbindung vergessen. Auf dem Server bleibt die Sitzung gültig, bis du dort das Passwort änderst.',
+      footerLeft: 'OpenCode Add-on für Home Assistant',
+      disconnectTitle: 'Verbindung trennen?',
+      disconnectText: 'Das Add-on vergisst die gespeicherte Server-URL und die Zugangsdaten. Die Sitzung auf dem Server bleibt bestehen, bis du dort das Passwort änderst. Zum Weiternutzen musst du neu koppeln.',
+      disconnectConfirmBtn: 'Verbindung trennen',
+      disconnecting: 'Trenne…',
+      errors: {
+        invalid_server_url: 'Die Server-URL ist ungültig. Beispiel: http://192.168.1.20:4096',
+        server_url_required: 'Bitte gib die Server-URL ein.',
+        invalid_pairing: 'Der Pairing-Link oder Code ist ungültig. Kopiere den Link vollständig aus der Ausgabe von „opencode pair“.',
+        loopback_link: 'Der Link zeigt auf localhost und ist vom Add-on aus nicht erreichbar. Trage die LAN- oder Public-URL des Servers ein.',
+        pair_expired: 'Der Pairing-Link ist abgelaufen oder wurde schon verwendet. Erzeuge mit „opencode pair“ einen neuen Link.',
+        pair_forbidden: 'Der Server erlaubt das Koppeln nicht. Prüfe die Remote-Access-Richtlinie des Servers.',
+        pair_failed: 'Der Server konnte die Kopplung nicht abschließen. Versuche es mit einem neuen Link erneut.',
+        upstream_unauthorized: 'Der Server hat die Zugangsdaten abgelehnt.',
+        upstream_unreachable: 'Der Server ist nicht erreichbar. Prüfe URL, Port und Netzwerk des Add-ons.',
+        upstream_timeout: 'Der Server hat nicht rechtzeitig geantwortet.',
+        upstream_tls: 'Das TLS-Zertifikat des Servers wird nicht vertraut. Hinterlege die CA unter „ca_certificate“ in der Add-on-Konfiguration.',
+        upstream_redirect: 'Der Server leitet um. Gib die endgültige URL direkt an, zum Beispiel die https://-Adresse.',
+        upstream_not_opencode: 'Unter dieser URL antwortet kein OpenCode-V2-Server.',
+        no_web_ui: 'Der Server liefert keine OpenCode-Weboberfläche aus. Das Add-on benötigt einen OpenCode-V2-Server mit aktivierter Weboberfläche.',
+        invalid_request: 'Die Eingaben sind unvollständig oder ungültig.',
+        network_error: 'Das Add-on ist nicht erreichbar. Lade die Seite neu und versuche es noch einmal.',
+        forbidden: 'Die Anfrage wurde aus Sicherheitsgründen abgelehnt. Lade die Seite neu.',
+        server_error: 'Interner Fehler im Add-on. Prüfe das Add-on-Protokoll in Home Assistant.',
+        unknown: 'Die Verbindung ist fehlgeschlagen.'
+      }
+    },
+    en: {
+      tagline: 'Home Assistant add-on',
+      pillChecking: 'Checking status…',
+      pillUnpaired: 'Not paired',
+      pillConnected: 'Connected',
+      pillRepair: 'Pairing required',
+      loading: 'Loading connection status…',
+      loadErrorTitle: 'Could not load status',
+      loadErrorText: 'The add-on interface is reachable, but its own status endpoint is not responding.',
+      retry: 'Try again',
+      connectTitle: 'Pair an OpenCode server',
+      connectSubtitle: 'Connect this add-on to a reachable OpenCode V2 server. The server\'s official web interface will then appear directly in Home Assistant.',
+      pairTab: 'Pairing link',
+      passwordTab: 'Password',
+      helperTitle: 'How to create a pairing link',
+      helperStep1: 'Run <code>opencode pair</code> on the OpenCode server – use <code>opencode pair --remote</code> for access from outside your network.',
+      helperStep2: 'Paste the displayed link here. It works once and expires after 5 minutes.',
+      helperStep3: 'If the link points to <code>127.0.0.1</code>, enter the server URL that the add-on can reach below.',
+      pairingLabel: 'Pairing link or code',
+      pairingHelp: 'The complete link from the server output, or just the code. A bare code also needs the server URL.',
+      serverUrlLabel: 'Server URL',
+      optional: 'optional',
+      pairUrlHelp: 'Only needed when you paste a bare code or the host in the link is unreachable from the add-on. A value here overrides the host from the link.',
+      passwordHelperTitle: 'For servers without a usable pairing link',
+      passwordHelperText: 'Use the server password, for example <code>OPENCODE_PASSWORD</code> with <code>opencode serve</code>. The password login stays valid until you disconnect here or change the server password.',
+      serverUrlRequiredLabel: 'Server URL',
+      serverUrlHelp: 'For example <code>http://192.168.1.20:4096</code> or <code>https://opencode.example.com</code>.',
+      passwordLabel: 'Server password',
+      passwordHelp: 'The password is stored only inside the add-on and is never returned to the browser.',
+      connectBtn: 'Pair',
+      connectBtnPassword: 'Connect',
+      connecting: 'Connecting…',
+      cancel: 'Cancel',
+      disconnect: 'Disconnect',
+      repairTitle: 'The server rejected this pairing',
+      repairText: 'The server password was probably changed. Create a new pairing link on the server and pair it here.',
+      reconnectNote: 'A successful new pairing replaces the existing server connection.',
+      secureNote: 'Credentials stay in the add-on storage inside Home Assistant. The browser only receives the proxied OpenCode interface.',
+      connectedTitle: 'Connected to OpenCode',
+      connectedSubtitle: 'The add-on is signed in as a paired device. The interface is served directly by your server.',
+      detailServer: 'Server',
+      detailVersion: 'OpenCode version',
+      detailAuth: 'Authentication',
+      detailPairedAt: 'Connected since',
+      authPair: 'Pairing session',
+      authPassword: 'Server password',
+      openApp: 'Open OpenCode',
+      rePair: 'Pair again',
+      connectedNote: 'Disconnecting only forgets the local connection. The session on the server remains valid until you change its password.',
+      footerLeft: 'OpenCode add-on for Home Assistant',
+      disconnectTitle: 'Disconnect?',
+      disconnectText: 'The add-on forgets the stored server URL and credentials. The session on the server remains valid until you change its password. You will need to pair again to continue.',
+      disconnectConfirmBtn: 'Disconnect',
+      disconnecting: 'Disconnecting…',
+      errors: {
+        invalid_server_url: 'The server URL is invalid. Example: http://192.168.1.20:4096',
+        server_url_required: 'Enter the server URL.',
+        invalid_pairing: 'The pairing link or code is invalid. Copy the complete link from the output of “opencode pair”.',
+        loopback_link: 'The link points to localhost, which the add-on cannot reach. Enter the LAN or public URL of the server.',
+        pair_expired: 'The pairing link expired or was already used. Create a new link with “opencode pair”.',
+        pair_forbidden: 'The server does not allow pairing. Check its remote access policy.',
+        pair_failed: 'The server could not complete the pairing. Try again with a new link.',
+        upstream_unauthorized: 'The server rejected the credentials.',
+        upstream_unreachable: 'The server cannot be reached. Check the URL, port, and the add-on\'s network.',
+        upstream_timeout: 'The server did not respond in time.',
+        upstream_tls: 'The server\'s TLS certificate is not trusted. Add its CA under “ca_certificate” in the add-on configuration.',
+        upstream_redirect: 'The server redirected the request. Enter the final URL directly, for example the https:// address.',
+        upstream_not_opencode: 'No OpenCode V2 server is answering at this URL.',
+        no_web_ui: 'The server does not serve the OpenCode web interface. This add-on needs an OpenCode V2 server with its web UI enabled.',
+        invalid_request: 'The input is incomplete or invalid.',
+        network_error: 'The add-on cannot be reached. Reload the page and try again.',
+        forbidden: 'The request was rejected for security reasons. Reload the page.',
+        server_error: 'Internal add-on error. Check the add-on log in Home Assistant.',
+        unknown: 'The connection failed.'
+      }
+    }
+  };
+
+  var lang = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+  var T = STRINGS[lang];
+  var body = document.body;
+  var addonBase = body.getAttribute('data-addon-base') || '/_opencode';
+  var appBase = body.getAttribute('data-app-base') || '/';
+  var byId = function (id) { return document.getElementById(id); };
+
+  var state = {
+    status: null,
+    mode: 'pair',
+    busy: false,
+    disconnecting: false,
+    formOpen: false
+  };
+
+  function t(key) {
+    if (T[key] !== undefined) return T[key];
+    if (STRINGS.en[key] !== undefined) return STRINGS.en[key];
+    return key;
+  }
+
+  function errorText(code) {
+    return (T.errors && T.errors[code]) || (STRINGS.en.errors && STRINGS.en.errors[code]) || t('unknown');
+  }
+
+  function applyStaticTranslations() {
+    document.documentElement.lang = lang;
+    var i18n = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < i18n.length; i++) {
+      i18n[i].textContent = t(i18n[i].getAttribute('data-i18n'));
+    }
+    var html = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < html.length; j++) {
+      html[j].innerHTML = t(html[j].getAttribute('data-i18n-html'));
+    }
+  }
+
+  function showView(id) {
+    var views = ['view-loading', 'view-load-error', 'view-connect', 'view-connected'];
+    for (var i = 0; i < views.length; i++) {
+      byId(views[i]).hidden = views[i] !== id;
+    }
+  }
+
+  function setPill(kind) {
+    var pill = byId('connection-pill');
+    var label = byId('pill-label');
+    pill.setAttribute('data-state', kind);
+    var key = kind === 'connected' ? 'pillConnected' : kind === 'repair' ? 'pillRepair' : kind === 'unpaired' ? 'pillUnpaired' : 'pillChecking';
+    label.textContent = t(key);
+  }
+
+  function setMode(mode, focusTab) {
+    state.mode = mode;
+    var pair = mode === 'pair';
+    var tabPair = byId('tab-pair');
+    var tabPw = byId('tab-password');
+    tabPair.setAttribute('aria-selected', pair ? 'true' : 'false');
+    tabPw.setAttribute('aria-selected', pair ? 'false' : 'true');
+    tabPair.tabIndex = pair ? 0 : -1;
+    tabPw.tabIndex = pair ? -1 : 0;
+    byId('panel-pair').hidden = !pair;
+    byId('panel-password').hidden = pair;
+    byId('btn-connect-label').textContent = pair ? t('connectBtn') : t('connectBtnPassword');
+    clearError();
+    if (focusTab) (pair ? tabPair : tabPw).focus();
+  }
+
+  function clearFieldErrors() {
+    var inputs = document.querySelectorAll('.input');
+    for (var i = 0; i < inputs.length; i++) inputs[i].removeAttribute('aria-invalid');
+  }
+
+  function clearError() {
+    byId('connect-error').hidden = true;
+    byId('connect-error-title').textContent = '';
+    byId('connect-error-detail').hidden = true;
+    byId('connect-error-detail').textContent = '';
+    clearFieldErrors();
+  }
+
+  function showError(code, detail) {
+    var box = byId('connect-error');
+    byId('connect-error-title').textContent = errorText(code || 'unknown');
+    var detailEl = byId('connect-error-detail');
+    if (detail) {
+      detailEl.textContent = detail;
+      detailEl.hidden = false;
+    } else {
+      detailEl.hidden = true;
+      detailEl.textContent = '';
+    }
+    box.hidden = false;
+    if (code === 'loopback_link' || code === 'invalid_server_url' || code === 'server_url_required') {
+      var target = state.mode === 'pair' ? byId('pair-server-url') : byId('pw-server-url');
+      target.setAttribute('aria-invalid', 'true');
+      if (state.formOpen) target.focus();
+    } else if (state.mode === 'pair') {
+      var pairing = byId('pairing-input');
+      if (code === 'invalid_pairing' || code === 'pair_expired' || code === 'pair_forbidden' || code === 'pair_failed') {
+        pairing.setAttribute('aria-invalid', 'true');
+        if (state.formOpen) pairing.focus();
+      }
+    }
+  }
+
+  function formatDate(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-US', {
+        dateStyle: 'medium', timeStyle: 'short'
+      }).format(d);
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function render(nextStatus) {
+    state.status = nextStatus;
+    var s = nextStatus;
+    byId('open-app').setAttribute('href', appBase);
+    if (s && s.addon_version) byId('footer-version').textContent = 'v' + s.addon_version;
+
+    if (!s || !s.paired) {
+      setPill('unpaired');
+      state.formOpen = true;
+      byId('repair-banner').hidden = true;
+      byId('reconnect-note').hidden = true;
+      byId('btn-cancel-reconnect').hidden = true;
+      byId('btn-disconnect-repair').hidden = true;
+      byId('connect-title').textContent = t('connectTitle');
+      showView('view-connect');
+      return;
+    }
+
+    if (s.needs_repair) {
+      setPill('repair');
+      state.formOpen = true;
+      byId('repair-banner').hidden = false;
+      byId('reconnect-note').hidden = true;
+      byId('btn-cancel-reconnect').hidden = true;
+      byId('btn-disconnect-repair').hidden = false;
+      byId('connect-title').textContent = t('connectTitle');
+      if (s.server_url) {
+        if (!byId('pair-server-url').value) byId('pair-server-url').value = s.server_url;
+        if (!byId('pw-server-url').value) byId('pw-server-url').value = s.server_url;
+      }
+      showView('view-connect');
+      return;
+    }
+
+    setPill('connected');
+    state.formOpen = false;
+    byId('detail-url').textContent = s.server_url || '—';
+    byId('detail-version').textContent = s.server && s.server.version ? 'v' + s.server.version : '—';
+    byId('detail-auth').textContent = s.auth_mode === 'password' ? t('authPassword') : t('authPair');
+    byId('detail-paired-at').textContent = s.paired_at ? formatDate(s.paired_at) : '—';
+    showView('view-connected');
+  }
+
+  function loadStatus(showLoading) {
+    if (showLoading) {
+      showView('view-loading');
+      setPill('checking');
+    }
+    return fetch(addonBase + '/api/status', {
+      method: 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('status ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      if (!data || !data.ok || !data.status) throw new Error('invalid status');
+      render(data.status);
+    }).catch(function () {
+      setPill('unpaired');
+      showView('view-load-error');
+    });
+  }
+
+  function openConnectForm(prefill) {
+    state.formOpen = true;
+    clearError();
+    if (prefill) {
+      if (!byId('pair-server-url').value) byId('pair-server-url').value = prefill;
+      if (!byId('pw-server-url').value) byId('pw-server-url').value = prefill;
+    }
+    var paired = state.status && state.status.paired && !state.status.needs_repair;
+    byId('repair-banner').hidden = !(state.status && state.status.needs_repair);
+    byId('reconnect-note').hidden = !paired;
+    byId('btn-cancel-reconnect').hidden = !paired;
+    byId('btn-disconnect-repair').hidden = true;
+    setMode('pair', false);
+    showView('view-connect');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    byId('pairing-input').focus();
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    byId('btn-connect').disabled = busy;
+    byId('connect-spinner').hidden = !busy;
+    var label = busy ? t('connecting') : (state.mode === 'pair' ? t('connectBtn') : t('connectBtnPassword'));
+    byId('btn-connect-label').textContent = label;
+    var inputs = document.querySelectorAll('#connect-form .input');
+    for (var i = 0; i < inputs.length; i++) inputs[i].readOnly = busy;
+    byId('btn-cancel-reconnect').disabled = busy;
+  }
+
+  function submitConnect(ev) {
+    if (ev) ev.preventDefault();
+    if (state.busy) return;
+    clearError();
+
+    var payload;
+    if (state.mode === 'pair') {
+      payload = {
+        mode: 'pair',
+        server_url: byId('pair-server-url').value.trim(),
+        pairing: byId('pairing-input').value.trim(),
+        password: ''
+      };
+    } else {
+      payload = {
+        mode: 'password',
+        server_url: byId('pw-server-url').value.trim(),
+        pairing: '',
+        password: byId('password-input').value
+      };
+    }
+    setBusy(true);
+    fetch(addonBase + '/api/connect', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-OpenCode-Addon': '1'
+      },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (data) {
+        return { ok: r.ok, status: r.status, data: data };
+      });
+    }).then(function (res) {
+      if (res.data && res.data.ok) {
+        byId('password-input').value = '';
+        byId('pairing-input').value = '';
+        render(res.data.status);
+        window.location.assign(appBase);
+        return;
+      }
+      var err = (res.data && res.data.error) || {};
+      setBusy(false);
+      showError(err.code || 'unknown', err.detail || '');
+    }).catch(function () {
+      setBusy(false);
+      showError('network_error', '');
+    });
+  }
+
+  function openDisconnectDialog() {
+    clearError();
+    var dialog = byId('disconnect-dialog');
+    byId('disconnect-spinner').hidden = true;
+    byId('dialog-confirm').disabled = false;
+    byId('dialog-confirm-label').textContent = t('disconnectConfirmBtn');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else if (window.confirm(t('disconnectText'))) confirmDisconnect();
+  }
+
+  function closeDisconnectDialog() {
+    var dialog = byId('disconnect-dialog');
+    if (dialog.open) dialog.close();
+  }
+
+  function confirmDisconnect() {
+    if (state.disconnecting) return;
+    state.disconnecting = true;
+    byId('dialog-confirm').disabled = true;
+    byId('dialog-cancel').disabled = true;
+    byId('disconnect-spinner').hidden = false;
+    byId('dialog-confirm-label').textContent = t('disconnecting');
+    fetch(addonBase + '/api/disconnect', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-OpenCode-Addon': '1'
+      },
+      body: '{}'
+    }).then(function (r) { return r.json().catch(function () { return null; }).then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        state.disconnecting = false;
+        byId('dialog-cancel').disabled = false;
+        if (res.data && res.data.ok) {
+          closeDisconnectDialog();
+          byId('pairing-input').value = '';
+          byId('password-input').value = '';
+          byId('pair-server-url').value = '';
+          byId('pw-server-url').value = '';
+          render(res.data.status);
+          if (byId('connection-pill').getAttribute('data-state') === 'unpaired') {
+            // render() shows the connect form.
+          }
+          byId('pairing-input').focus();
+        } else {
+          closeDisconnectDialog();
+          showError((res.data && res.data.error && res.data.error.code) || 'server_error', '');
+        }
+      }).catch(function () {
+        state.disconnecting = false;
+        byId('dialog-cancel').disabled = false;
+        closeDisconnectDialog();
+        showError('network_error', '');
+      });
+  }
+
+  function init() {
+    applyStaticTranslations();
+
+    byId('tab-pair').addEventListener('click', function () { setMode('pair', false); });
+    byId('tab-password').addEventListener('click', function () { setMode('password', false); });
+    var tablist = document.querySelector('.tabs');
+    tablist.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      ev.preventDefault();
+      setMode(state.mode === 'pair' ? 'password' : 'pair', true);
+    });
+
+    byId('connect-form').addEventListener('submit', submitConnect);
+    byId('btn-retry-load').addEventListener('click', function () { loadStatus(true); });
+
+    byId('btn-reconnect').addEventListener('click', function () {
+      openConnectForm(state.status && state.status.server_url);
+    });
+    byId('btn-cancel-reconnect').addEventListener('click', function () {
+      clearError();
+      state.formOpen = false;
+      render(state.status);
+    });
+    byId('btn-disconnect').addEventListener('click', openDisconnectDialog);
+    byId('btn-disconnect-repair').addEventListener('click', openDisconnectDialog);
+    byId('dialog-cancel').addEventListener('click', closeDisconnectDialog);
+    byId('dialog-confirm').addEventListener('click', confirmDisconnect);
+    byId('disconnect-dialog').addEventListener('click', function (ev) {
+      if (ev.target === byId('disconnect-dialog')) closeDisconnectDialog();
+    });
+    byId('disconnect-dialog').addEventListener('cancel', function (ev) {
+      if (state.disconnecting) ev.preventDefault();
+    });
+
+    setMode('pair', false);
+    loadStatus(true);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

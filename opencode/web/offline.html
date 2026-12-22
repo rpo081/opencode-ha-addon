@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>OpenCode · Server nicht erreichbar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M17 22l11 10-11 10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='33' y='38' width='15' height='5' rx='2.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f5f8; --card: #ffffff; --text: #111827; --text-soft: #475467; --muted: #667085;
+    --border: #e1e6ee; --border-strong: #cbd4e1; --primary: #111827; --primary-text: #ffffff;
+    --primary-hover: #1f2937; --warn: #93370d; --warn-bg: #fffaeb; --warn-border: #fedf89;
+    --code-bg: #eef2f7; --shadow: 0 18px 45px -20px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --bg-accent: rgba(14, 165, 233, 0.10); --bg-accent-2: rgba(17, 24, 39, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c10; --card: #131720; --text: #f2f4f7; --text-soft: #c3cad6; --muted: #98a2b3;
+      --border: #262d3a; --border-strong: #364052; --primary: #f8fafc; --primary-text: #0f172a;
+      --primary-hover: #e2e8f0; --warn: #fec84b; --warn-bg: #261d0b; --warn-border: #574111;
+      --code-bg: #0f141d; --shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --bg-accent: rgba(56, 189, 248, 0.10); --bg-accent-2: rgba(255, 255, 255, 0.04);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; padding: 20px 14px;
+    display: flex; align-items: center; justify-content: center;
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 480px at 12% -12%, var(--bg-accent), transparent 62%),
+      radial-gradient(900px 520px at 108% 8%, var(--bg-accent-2), transparent 60%),
+      var(--bg);
+  }
+  .card {
+    width: min(560px, 100%);
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    box-shadow: var(--shadow); padding: clamp(24px, 5vw, 40px); text-align: center;
+  }
+  .icon {
+    width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 19px;
+    display: grid; place-items: center;
+    color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-border);
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 28px); line-height: 1.2; letter-spacing: -0.025em; }
+  p { margin: 0; color: var(--text-soft); }
+  .url {
+    display: block; margin: 14px auto 22px; padding: 9px 12px; max-width: 100%;
+    width: fit-content; border-radius: 9px; background: var(--code-bg);
+    font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere; text-align: left; color: var(--text);
+  }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid transparent;
+    font: inherit; font-weight: 650; font-size: 14.5px; text-decoration: none; cursor: pointer;
+  }
+  .btn:focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  .btn-primary { background: var(--primary); color: var(--primary-text); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border-strong); }
+  .hint { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body data-addon-base="__ADDON_BASE__" data-app-base="__APP_BASE__" data-server-url="__SERVER_URL__">
+<main class="card">
+  <div class="icon" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 010-9h1"/><path d="M15.5 7.5a5 5 0 010 9h-1"/><path d="M12 12h.01"/></svg>
+  </div>
+  <h1 id="title">Server nicht erreichbar</h1>
+  <p id="text">Das Add-on konnte die OpenCode-Oberfläche nicht laden. Prüfe, ob der Server läuft und vom Add-on aus erreichbar ist.</p>
+  <code class="url" id="server-url"></code>
+  <div class="actions">
+    <a class="btn btn-primary" id="retry" href="__APP_BASE__">Erneut versuchen</a>
+    <a class="btn btn-secondary" id="manage" href="__ADDON_BASE__/">Verbindung verwalten</a>
+  </div>
+  <p class="hint" id="hint">Tipp: Läuft der Server auf einem anderen Gerät, muss die Server-URL aus Sicht des Add-ons erreichbar sein.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var lang = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+  var body = document.body;
+  var addonBase = body.getAttribute('data-addon-base') || '/_opencode';
+  var appBase = body.getAttribute('data-app-base') || '/';
+  var serverURL = body.getAttribute('data-server-url') || '';
+  var strings = {
+    de: {
+      title: 'Server nicht erreichbar',
+      text: 'Das Add-on konnte die OpenCode-Oberfläche nicht laden. Prüfe, ob der Server läuft und vom Add-on aus erreichbar ist.',
+      retry: 'Erneut versuchen',
+      manage: 'Verbindung verwalten',
+      hint: 'Tipp: Läuft der Server auf einem anderen Gerät, muss die Server-URL aus Sicht des Add-ons erreichbar sein.'
+    },
+    en: {
+      title: 'Server unreachable',
+      text: 'The add-on could not load the OpenCode interface. Check that the server is running and reachable from the add-on.',
+      retry: 'Try again',
+      manage: 'Manage connection',
+      hint: 'Tip: If the server runs on another machine, its URL must be reachable from inside the add-on.'
+    }
+  };
+  var s = strings[lang];
+  document.documentElement.lang = lang;
+  document.title = 'OpenCode · ' + s.title;
+  document.getElementById('title').textContent = s.title;
+  document.getElementById('text').textContent = s.text;
+  document.getElementById('retry').textContent = s.retry;
+  document.getElementById('manage').textContent = s.manage;
+  document.getElementById('hint').textContent = s.hint;
+  document.getElementById('retry').setAttribute('href', appBase);
+  document.getElementById('manage').setAttribute('href', addonBase + '/');
+  var urlEl = document.getElementById('server-url');
+  urlEl.textContent = serverURL || '—';
+})();
+</script>
+</body>
+</html>
