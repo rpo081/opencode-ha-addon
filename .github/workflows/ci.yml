@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: opencode/go.mod
+          cache: false
+
+      - name: Check formatting
+        working-directory: opencode
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then
+            echo "These files need gofmt:"
+            echo "$files"
+            exit 1
+          fi
+
+      - name: Vet
+        working-directory: opencode
+        run: go vet ./...
+
+      - name: Test
+        working-directory: opencode
+        run: go test ./...
+
+      - name: Cross-build for arm64
+        working-directory: opencode
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o /tmp/opencode-ha-arm64 .
+
+      - name: Build add-on container
+        working-directory: opencode
+        run: docker build -t opencode-ha:ci .

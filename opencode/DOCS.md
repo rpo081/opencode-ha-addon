@@ -12,12 +12,11 @@ Dieses Add-on macht einen beliebigen, erreichbaren **OpenCode-V2-Server** in Hom
 
 ## Installation
 
-### Aus einem Git-Repository
+### Aus dem Git-Repository
 
-1. Dieses Repository zu einem Git-Host deiner Wahl pushen (z. B. GitHub oder Gitea).
-2. In Home Assistant: **Einstellungen → Apps → App-Store → ⋮ → Repositories** öffnen.
-3. Die Repository-URL hinzufügen und den App-Store neu laden.
-4. **OpenCode** installieren und starten.
+1. In Home Assistant: **Einstellungen → Apps → App-Store → ⋮ → Repositories** öffnen.
+2. Die Repository-URL `https://github.com/rpo081/opencode-ha-addon` hinzufügen und den App-Store neu laden.
+3. **OpenCode** installieren und starten.
 
 Das Add-on hat kein vorgefertigtes Image hinterlegt und wird beim Installieren auf dem Gerät gebaut. Der erste Build dauert einige Minuten.
 

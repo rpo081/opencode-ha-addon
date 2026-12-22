@@ -2,6 +2,7 @@ name: "OpenCode"
 version: "1.0.0"
 slug: opencode
 description: "Use any OpenCode V2 server in Home Assistant as a paired device"
+url: "https://github.com/rpo081/opencode-ha-addon/tree/main/opencode"
 arch:
   - aarch64
   - amd64

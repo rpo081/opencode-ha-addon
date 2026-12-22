@@ -1,5 +1,9 @@
 # OpenCode Home Assistant Add-on
 
+[![Open your Home Assistant instance and add this add-on repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Frpo081%2Fopencode-ha-addon)
+
+Repository: <https://github.com/rpo081/opencode-ha-addon>
+
 Ein Home-Assistant-Add-on, mit dem du **jeden erreichbaren OpenCode-V2-Server** wie ein gepaartes Gerät in Home Assistant nutzt. Die offizielle OpenCode-Weboberfläche des Servers erscheint in der Home-Assistant-Sidebar – inklusive SSE-Events, Terminal-WebSockets und Datei-Uploads.
 
 ```text
@@ -31,10 +35,10 @@ OpenCode-Add-on (Go)
 
 Voraussetzungen: Home Assistant OS oder Supervised, Home Assistant **2026.12+**, OpenCode **V2** mit Weboberfläche, Architektur `amd64` oder `aarch64`.
 
-### Variante A: Git-Repository
+### Variante A: Git-Repository (empfohlen)
 
-1. Dieses Repository zu GitHub, Gitea o. Ä. pushen.
-2. In Home Assistant **Einstellungen → Apps → App-Store → ⋮ → Repositories** öffnen und die Repository-URL hinzufügen.
+1. In Home Assistant **Einstellungen → Apps → App-Store → ⋮ → Repositories** öffnen. Der Button oben öffnet diesen Dialog bereits mit der richtigen URL.
+2. Die Repository-URL `https://github.com/rpo081/opencode-ha-addon` hinzufügen und den App-Store neu laden.
 3. **OpenCode** installieren, starten und auf der Add-on-Seite **In der Seitenleiste anzeigen** aktivieren.
 
 ### Variante B: Lokal ohne Git

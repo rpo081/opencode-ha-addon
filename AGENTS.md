@@ -4,7 +4,7 @@
 
 - Home Assistant add-on repository; only `opencode/` is an add-on (`opencode/config.yaml`). Root `README.md`, `opencode/DOCS.md`, and `opencode/CHANGELOG.md` are German; UI strings are DE/EN.
 - The add-on is a Go pairing client + reverse proxy for any OpenCode V2 server, not an OpenCode server or model runtime. It redeems `GET <server>/auth/connect/<code>` with `Accept: application/json` (or stores a password), then proxies that server's own web UI through Home Assistant ingress.
-- Go 1.25, standard library only (`go.mod` has no dependencies). No Makefile or CI. Add-on builds come from `opencode/`, not the repo root.
+- Go 1.25, standard library only (`go.mod` has no dependencies). No Makefile; GitHub Actions (`.github/workflows/ci.yml`) runs gofmt/vet/tests, an arm64 cross-build, and a Docker build. Add-on builds come from `opencode/`, not the repo root.
 - There is no prebuilt `image:` in `config.yaml`; Home Assistant builds on device. `opencode/.dockerignore` excludes tests, Markdown, PNGs, and translations from the build context.
 
 ## Commands (run from `opencode/`)
